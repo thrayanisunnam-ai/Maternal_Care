@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATERNAL CARE 360</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f3f8f6;
+  color: #203b35;
+}
+
+:root {
+  --green: #087b60;
+  --dark: #064d3d;
+  --light: #e2f4ec;
+  --white: #ffffff;
+}
+
+header {
+  background: white;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 12px #0001;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: var(--green);
+  font-size: 22px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+nav button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #24443b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav button:hover {
+  color: var(--green);
+}
+
+.language {
+  padding: 9px;
+  border: 1px solid #b8d9cb;
+  border-radius: 8px;
+}
+
+.hero {
+  padding: 90px 8%;
+  background: linear-gradient(120deg,#d9f3e8,#f5fbf8);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+  flex-wrap: wrap;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero h1 {
+  font-size: clamp(35px,5vw,55px);
+  color: var(--dark);
+  margin-bottom: 20px;
+}
+
+.hero p {
+  line-height: 1.8;
+  font-size: 17px;
+  color: #50665d;
+}
+
+.hero-image {
+  font-size: 130px;
+  background: white;
+  padding: 35px;
+  border-radius: 30px;
+}
+
+.btn {
+  padding: 13px 23px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  margin-top: 22px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: var(--dark);
+}
+
+.secondary {
+  background: white;
+  color: var(--green);
+  border: 1px solid var(--green);
+  margin-left: 8px;
+}
+
+section {
+  padding: 65px 7%;
+}
+
+.section-title {
+  text-align: center;
+  color: var(--dark);
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px #0000000c;
+  border: 1px solid #e5eee9;
+}
+
+.card h3 {
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.card p {
+  line-height: 1.7;
+  color: #63736c;
+}
+
+.card .btn {
+  margin-top: 15px;
+}
+
+.page {
+  display: none;
+  min-height: 65vh;
+}
+
+.page.active {
+  display: block;
+}
+
+.form-box {
+  max-width: 750px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px #0001;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0 18px;
+  border: 1px solid #cbdcd3;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input:focus, select:focus {
+  border-color: var(--green);
+}
+
+.notice {
+  padding: 18px;
+  border-radius: 10px;
+  background: #e8f6ef;
+  line-height: 1.7;
+  margin: 20px 0;
+}
+
+.warning {
+  background: #fff0e9;
+  border-left: 5px solid #d85a35;
+  padding: 20px;
+  border-radius: 10px;
+  line-height: 1.7;
+  margin: 15px 0;
+}
+
+.stat {
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--green);
+  margin-top: 10px;
+}
+
+footer {
+  background: #073e32;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+  line-height: 2;
+}
+
+.hidden {
+  display: none;
+}
+
+@media(max-width:700px) {
+  header {
+    justify-content: center;
+  }
+  nav {
+    justify-content: center;
+  }
+  .hero {
+    padding: 55px 6%;
+  }
+  .hero-image {
+    font-size: 85px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">♥ MATERNAL CARE 360</div>
+
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('register')">Register</button>
+    <button onclick="showPage('assessments')">Assessments</button>
+    <button onclick="showPage('patient')">Patient</button>
+    <button onclick="showPage('doctor')">Doctor</button>
+    <button onclick="showPage('precautions')">Precautions</button>
+    <button onclick="showPage('emergency')">Emergency</button>
+    <select class="language" onchange="changeLanguage(this.value)">
+      <option value="en">English</option>
+      <option value="te">తెలుగు</option>
+    </select>
+  </nav>
+</header>
+
+<!-- HOME PAGE -->
+
+<div id="home" class="page active">
+
+<div class="hero">
+  <div class="hero-content">
+    <h1 id="heroTitle">Your Pregnancy Journey Deserves Smarter Care.</h1>
+    <p id="heroText">
+      An integrated maternal healthcare support platform
+      designed to promote early awareness, continuous
+      monitoring and informed pregnancy care.
+    </p>
+
+    <button class="btn" onclick="showPage('register')">
+      Get Started
+    </button>
+
+    <button class="btn secondary" onclick="showPage('assessments')">
+      Explore Assessments
+    </button>
+  </div>
+
+  <div class="hero-image">🤰</div>
+</div>
+
+<section>
+<h2 class="section-title">Our Core Features</h2>
+
+<div class="grid">
+  <div class="card">
+    <h3>Early Risk Awareness</h3>
+    <p>Understand important pregnancy warning signs and screening information.</p>
+  </div>
+
+  <div class="card">
+    <h3>Pregnancy Monitoring</h3>
+    <p>Organize pregnancy information and assessment history.</p>
+  </div>
+
+  <div class="card">
+    <h3>Healthcare Support</h3>
+    <p>Support communication and follow-up between patients and healthcare professionals.</p>
+  </div>
+
+  <div class="card">
+    <h3>Multilingual Access</h3>
+    <p>Access supported website information in English and Telugu.</p>
+  </div>
+</div>
+</section>
+
+<section style="background:white">
+<h2 class="section-title">Pregnancy Complications</h2>
+
+<div class="grid">
+  <div class="card">
+    <h3>01. Preeclampsia</h3>
+    <p>A pregnancy complication associated with high blood pressure and possible organ involvement.</p>
+    <button class="btn" onclick="openAssessment('Preeclampsia')">Explore</button>
+  </div>
+
+  <div class="card">
+    <h3>02. Gestational Diabetes</h3>
+    <p>A type of diabetes identified during pregnancy that requires appropriate screening and care.</p>
+    <button class="btn" onclick="openAssessment('Gestational Diabetes')">Explore</button>
+  </div>
+
+  <div class="card">
+    <h3>03. Preterm Birth</h3>
+    <p>Birth occurring before 37 completed weeks of pregnancy.</p>
+    <button class="btn" onclick="openAssessment('Preterm Birth')">Explore</button>
+  </div>
+</div>
+</section>
+</div>
+
+<!-- REGISTRATION -->
+
+<div id="register" class="page">
+<section>
+<h2 class="section-title">Patient Registration</h2>
+
+<div class="form-box">
+<form id="registrationForm">
+
+<label>Full Name</label>
+<input id="name" required placeholder="Enter patient name">
+
+<label>Age</label>
+<input id="age" type="number" min="18" max="60" required>
+
+<label>Email</label>
+<input id="email" type="email" required>
+
+<label>Phone Number</label>
+<input id="phone" type="tel" required>
+
+<label>Password</label>
+<input id="password" type="password" minlength="8" required>
+
+<label>Gestational Age (Weeks)</label>
+<input id="weeks" type="number" min="1" max="45" required>
+
+<label>Expected Delivery Date</label>
+<input id="edd" type="date">
+
+<button class="btn" type="submit">Register Patient</button>
+</form>
+
+<div id="registerMessage"></div>
+</div>
+</section>
+</div>
+
+<!-- ASSESSMENTS -->
+
+<div id="assessments" class="page">
+<section>
+<h2 class="section-title">Maternal Health Assessments</h2>
+
+<div class="grid">
+  <div class="card">
+    <h3>Preeclampsia Assessment</h3>
+    <p>Enter relevant information for a structured screening-support summary.</p>
+    <button class="btn" onclick="openAssessment('Preeclampsia')">Start Assessment</button>
+  </div>
+
+  <div class="card">
+    <h3>Gestational Diabetes</h3>
+    <p>Organize pregnancy diabetes screening information.</p>
+    <button class="btn" onclick="openAssessment('Gestational Diabetes')">Start Assessment</button>
+  </div>
+
+  <div class="card">
+    <h3>Preterm Birth Assessment</h3>
+    <p>Record relevant pregnancy history and symptoms for clinician review.</p>
+    <button class="btn" onclick="openAssessment('Preterm Birth')">Start Assessment</button>
+  </div>
+</div>
+</section>
+</div>
+
+<div id="assessmentFormPage" class="page">
+<section>
+<h2 class="section-title" id="assessmentHeading">Assessment</h2>
+
+<div class="form-box">
+<form id="healthForm">
+
+<input type="hidden" id="assessmentType">
+
+<div id="assessmentFields"></div>
+
+<div class="notice">
+This is an informational demonstration form.
+It does not diagnose or predict pregnancy complications.
+</div>
+
+<button class="btn" type="submit">Submit for Review</button>
+<button class="btn secondary" type="button" onclick="showPage('assessments')">Back</button>
+</form>
+</div>
+</section>
+</div>
+
+<!-- RESULTS -->
+
+<div id="results" class="page">
+<section>
+<h2 class="section-title">Assessment Summary</h2>
+<div class="form-box">
+<h3 id="resultTitle"></h3>
+<div class="notice" id="resultDetails"></div>
+
+<p><b>Status:</b> Submitted for professional review</p>
+
+<div class="warning">
+This summary is not a medical diagnosis. Consult a qualified healthcare professional for interpretation and care.
+</div>
+
+<button class="btn" onclick="showPage('patient')">Patient Dashboard</button>
+</div>
+</section>
+</div>
+
+<!-- PATIENT DASHBOARD -->
+
+<div id="patient" class="page">
+<section>
+<h2 class="section-title">Patient Dashboard</h2>
+
+<div class="grid">
+  <div class="card">
+    <h3>Patient Name</h3>
+    <div class="stat" id="patientName">Demo Patient</div>
+  </div>
+
+  <div class="card">
+    <h3>Gestational Age</h3>
+    <div class="stat" id="patientWeeks">-- Weeks</div>
+  </div>
+
+  <div class="card">
+    <h3>Assessment Records</h3>
+    <div class="stat" id="assessmentCount">0</div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:25px">
+<h3>Assessment History</h3>
+<div id="history">No assessments submitted yet.</div>
+</div>
+
+<div class="card" style="margin-top:25px">
+<h3>Pregnancy Health Monitoring</h3>
+<p>Example visualisation of recorded demonstration data, not actual clinical measurements.</p>
+<canvas id="healthChart"></canvas>
+</div>
+</section>
+</div>
+
+<!-- DOCTOR DASHBOARD -->
+
+<div id="doctor" class="page">
+<section>
+<h2 class="section-title">Doctor Dashboard</h2>
+
+<div class="notice">
+Demonstration dashboard. Patient records shown here are stored only in this browser.
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h3>Registered Patients</h3>
+    <div class="stat" id="doctorPatients">0</div>
+  </div>
+
+  <div class="card">
+    <h3>Submitted Assessments</h3>
+    <div class="stat" id="doctorAssessments">0</div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:25px">
+<h3>Patient Assessment Records</h3>
+<div id="doctorHistory">No records available.</div>
+</div>
+</section>
+</div>
+
+<!-- PRECAUTIONS -->
+
+<div id="precautions" class="page">
+<section>
+<h2 class="section-title">Pregnancy Precautions</h2>
+
+<div class="grid">
+  <div class="card">
+    <h3>Regular Check-ups</h3>
+    <p>Attend scheduled antenatal appointments and recommended screening tests.</p>
+  </div>
+
+  <div class="card">
+    <h3>Medication Safety</h3>
+    <p>Never start, stop or change medication without qualified medical advice.</p>
+  </div>
+
+  <div class="card">
+    <h3>Healthy Nutrition</h3>
+    <p>Follow an appropriate nutrition and hydration plan recommended by your healthcare team.</p>
+  </div>
+
+  <div class="card">
+    <h3>Health Awareness</h3>
+    <p>Discuss unusual symptoms and changes in health with your healthcare professional.</p>
+  </div>
+
+  <div class="card">
+    <h3>Medical Reports</h3>
+    <p>Keep your antenatal records and screening reports available for appointments.</p>
+  </div>
+
+  <div class="card">
+    <h3>Emotional Wellbeing</h3>
+    <p>Discuss emotional concerns and support needs with your care team.</p>
+  </div>
+</div>
+</section>
+</div>
+
+<!-- EMERGENCY -->
+
+<div id="emergency" class="page">
+<section>
+<h2 class="section-title">Emergency Awareness System</h2>
+
+<div class="warning">
+<h3>Important Pregnancy Warning Signs</h3>
+<ul style="padding:20px;line-height:2">
+<li>Severe or persistent headache.</li>
+<li>Vision changes.</li>
+<li>Vaginal bleeding.</li>
+<li>Severe abdominal pain.</li>
+<li>Reduced or changed fetal movements.</li>
+<li>Difficulty breathing or chest pain.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>What should you do?</h3>
+<p>
+Seek immediate medical attention if you experience
+serious warning signs. Do not wait for a website
+assessment or digital notification.
+</p>
+</div>
+
+<button class="btn" onclick="alert('Please contact your local emergency medical service or healthcare provider directly. This website does not place calls.')">
+Emergency Guidance
+</button>
+</section>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+<h2>♥ MATERNAL CARE 360</h2>
+<p>Smarter Maternal Care, Safer Motherhood.</p>
+<p>Early Awareness • Informed Care • Healthier Futures</p>
+<p>Healthcare awareness and screening-support demonstration.</p>
+</footer>
+
+<script>
+
+let patient = null;
+let records = [];
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  const target = document.getElementById(id);
+
+  if(target) target.classList.add('active');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  updateDashboards();
+}
+
+document.getElementById('registrationForm')
+.addEventListener('submit',function(e) {
+
+  e.preventDefault();
+
+  patient = {
+    name: document.getElementById('name').value,
+    age: document.getElementById('age').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value,
+    weeks: document.getElementById('weeks').value,
+    edd: document.getElementById('edd').value
+  };
+
+  document.getElementById('registerMessage').innerHTML =
+  '<div class="notice">Registration completed in local demonstration mode.</div>';
+
+  updateDashboards();
+});
+
+function openAssessment(type) {
+
+  document.getElementById('assessmentType').value = type;
+  document.getElementById('assessmentHeading').innerText = type + ' Assessment';
+
+  let fields = '';
+
+  if(type === 'Preeclampsia') {
+    fields = `
+    <label>Blood Pressure (systolic / diastolic, mmHg)</label>
+    <input id="bp" placeholder="Example: 120/80">
+
+    <label>Relevant symptoms</label>
+    <select id="symptom">
+      <option>No symptoms reported</option>
+      <option>Headache</option>
+      <option>Vision changes</option>
+      <option>Sudden swelling</option>
+      <option>Other concerning symptoms</option>
+    </select>
+    `;
+  }
+
+  if(type === 'Gestational Diabetes') {
+    fields = `
+    <label>Screening status</label>
+    <select id="screen">
+      <option>Not yet screened</option>
+      <option>Screening completed</option>
+      <option>Follow-up advised</option>
+    </select>
+
+    <label>Clinician-provided screening information</label>
+    <textarea id="glucose" placeholder="Enter relevant report information"></textarea>
+    `;
+  }
+
+  if(type === 'Preterm Birth') {
+    fields = `
+    <label>Gestational Age (weeks)</label>
+    <input id="gestation" type="number" min="1" max="45">
+
+    <label>Previous preterm birth history</label>
+    <select id="historyField">
+      <option>Not reported</option>
+      <option>Yes</option>
+      <option>No</option>
+      <option>Unknown</option>
+    </select>
+
+    <label>Current symptoms</label>
+    <select id="pretermSymptoms">
+      <option>No symptoms reported</option>
+      <option>Contractions</option>
+      <option>Fluid leakage</option>
+      <option>Pelvic pressure</option>
+      <option>Other concerns</option>
+    </select>
+    `;
+  }
+
+  document.getElementById('assessmentFields').innerHTML = fields;
+  showPage('assessmentFormPage');
+}
+
+document.getElementById('healthForm')
+.addEventListener('submit',function(e) {
+
+  e.preventDefault();
+
+  const type = document.getElementById('assessmentType').value;
+
+  const data = {};
+
+  document.querySelectorAll('#assessmentFields input, #assessmentFields select, #assessmentFields textarea')
+  .forEach(el => {
+    data[el.previousElementSibling?.innerText || el.id] = el.value;
+  });
+
+  const record = {
+    type: type,
+    date: new Date().toLocaleDateString(),
+    data: data,
+    patient: patient?.name || 'Unregistered Demo Patient'
+  };
+
+  records.push(record);
+
+  document.getElementById('resultTitle').innerText = type + ' Assessment';
+
+  document.getElementById('resultDetails').innerHTML =
+  '<b>Submitted information:</b><br>' +
+  Object.entries(data).map(([key,value]) =>
+    `<p>${key}: ${escapeHTML(value)}</p>`
+  ).join('') +
+  '<br><b>Next step:</b> Review by a qualified healthcare professional.';
+
+  showPage('results');
+});
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  }[ch]));
+}
+
+function updateDashboards() {
+
+  document.getElementById('patientName').innerText =
+  patient ? patient.name : 'Demo Patient';
+
+  document.getElementById('patientWeeks').innerText =
+  patient ? patient.weeks + ' Weeks' : '-- Weeks';
+
+  document.getElementById('assessmentCount').innerText = records.length;
+
+  document.getElementById('doctorPatients').innerText =
+  patient ? 1 : 0;
+
+  document.getElementById('doctorAssessments').innerText = records.length;
+
+  const history = records.map(r =>
+  `<div class="notice">
+    <b>${escapeHTML(r.type)}</b><br>
+    Date: ${escapeHTML(r.date)}<br>
+    Status: Submitted for review
+  </div>`).join('');
+
+  document.getElementById('history').innerHTML =
+  history || 'No assessments submitted yet.';
+
+  document.getElementById('doctorHistory').innerHTML =
+  history || 'No records available.';
+}
+
+// Language switching
+
+function changeLanguage(lang) {
+
+  if(lang === 'te') {
+    document.getElementById('heroTitle').innerText =
+    'మీ గర్భధారణ ప్రయాణానికి మెరుగైన ఆరోగ్య సంరక్షణ.';
+
+    document.getElementById('heroText').innerText =
+    'గర్భిణీ స్త్రీల ఆరోగ్య అవగాహన మరియు పర్యవేక్షణకు సహాయపడే డిజిటల్ వేదిక.';
+  } else {
+    document.getElementById('heroTitle').innerText =
+    'Your Pregnancy Journey Deserves Smarter Care.';
+
+    document.getElementById('heroText').innerText =
+    'An integrated maternal healthcare support platform designed to promote early awareness, continuous monitoring and informed pregnancy care.';
+  }
+}
+
+</script>
+
+</body>
+</html>
